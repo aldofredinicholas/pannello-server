@@ -1,4 +1,6 @@
 Risposte
+
+
 #1
 Non si può fare perché SchedaServer riceve il server come prop e lo può solo leggere. Se scrivo server.online = true cambio l'oggetto ma React non lo sa, quindi la pagina non si aggiorna e la scheda resta com'era. Il dato online sta in Dati.js dentro l'array servers, e lo usa App, che lo passa a GrigliaServer e poi a SchedaServer. Quindi dovrebbe cambiarlo App, perché è lì che ci sono i dati. Quello che manca è lo stato: adesso servers è solo una costante importata, quindi bisognerebbe metterla in uno useState e passare alla scheda una funzione per cambiare online.
 
