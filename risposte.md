@@ -1,12 +1,11 @@
-# 1
-Non si fa così perché `SchedaServer` riceve il server solo per leggerlo: se lo cambio lì, React non se ne accorge e la pagina non si aggiorna.
-Il dato `online` sta in `Dati.js`, nell'array `servers`, e lo usa `App`. Quindi dovrebbe cambiarlo `App`, che è il componente che ha i dati.
-A fine settimana 7 manca lo stato (`useState`): ora `servers` è una semplice costante, e manca una funzione da passare alla scheda che `App` userebbe per cambiare `online`.
+Risposte
+#1
+Non si può fare perché SchedaServer riceve il server come prop e lo può solo leggere. Se scrivo server.online = true cambio l'oggetto ma React non lo sa, quindi la pagina non si aggiorna e la scheda resta com'era. Il dato online sta in Dati.js dentro l'array servers, e lo usa App, che lo passa a GrigliaServer e poi a SchedaServer. Quindi dovrebbe cambiarlo App, perché è lì che ci sono i dati. Quello che manca è lo stato: adesso servers è solo una costante importata, quindi bisognerebbe metterla in uno useState e passare alla scheda una funzione per cambiare online.
 
-# 2
-La scheda e il riepilogo usano la stessa funzione `statoServer`, con le stesse soglie e gli stessi dati. Il calcolo è scritto in un solo posto, quindi non possono dare risultati diversi.
-Se la griglia mostrasse due schede rosse, la casella «Critici» direbbe 2, perché conta con la stessa regola.
+#2
 
-# 3
-Scelgo `BadgeStato`, che riceve solo la stringa `stato`.
-Il vantaggio è che il badge è semplice: non deve sapere nulla del server (cpu, soglie, online), mostra solo il testo e il colore dello stato che riceve. Si può riusare ovunque e non va toccato se cambia il calcolo dello stato.
+SchedaServer e contaPerStato usano tutte e due la funzione statoServer, con le stesse soglie e gli stessi dati. Il calcolo è scritto in un posto solo, quindi non possono dare risultati diversi. Se nella griglia ci fossero due schede rosse, anche la casella Critici direbbe 2, perché conta con la stessa regola. Non può dire 1.
+
+#3
+
+Scelgo BadgeStato, che riceve solo la stringa stato. Così il badge è semplice: non deve sapere niente del server (cpu, soglie, online), prende lo stato e mostra il testo e il colore giusto. Lo posso riusare anche da altre parti e se cambio come si calcola lo stato non devo toccare il badge.
